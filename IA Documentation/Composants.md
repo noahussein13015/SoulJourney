@@ -31,7 +31,7 @@
 - **Comportement :** `Interact` bascule `_isOn`, joue l'animation `on`/`off` et émet `Toggled(bool isOn)`. Commence toujours sur off.
 - **Usage :** connecter `Toggled` dans la scène de niveau à l'objet contrôlé (porte, pont…). Le levier ne connaît pas sa cible.
 - **Collisions :** corps 12×4 décalé de 6 px vers le bas ; `DetectionZone` 26×21 décalée de 18 px vers le bas.
-- **Placé dans :** `SpawnDungeon` (254, -162), `Toggled` connecté à `MaterialDoor1.OnLeverToggled` (retire les barreaux).
+- **Placé dans :** `SpawnDungeon` : `Rooms/1/Levers/Lever` → `Rooms/1/Doors/MaterialDoor1`, via `Toggled` → `OnLeverToggled` (retire les barreaux).
 - **Sprite :** `Assets/LeverSpritesheet.png`, `off` = région (0, 0), `on` = région (0, 16), 16×16 chacune.
 
 ## MaterialDoor — porte physique
@@ -50,7 +50,10 @@
 
 ## SpawnDungeon — zone de départ
 - **Scène / script :** `Components/Areas/SpawnDungeon/spawn_dungeon.tscn`, `Scripts/SpawnDungeon.cs` (`Node2D`)
-- **Contenu :** Tilemap (Walls, Ground, Decorations), `Camera2D`, `CameraPositions` (SpawnRoom = 0, Hall = 1), `Doors` (SoulPortal1, SoulPortal2, MaterialDoor1 + leurs points de téléportation), PlayerSoul, Human, Lever, ScreenFader.
+- **Contenu :** niveau 1 (tutoriel), plan dans [Niveaux.md](Niveaux.md). Tilemap (Walls, Ground, Decorations), `Camera2D`, `CameraPositions` (SpawnRoom = 0, Hall = 1, Room3 = 2), ScreenFader, PlayerSoul, et `Rooms/` : un nœud par salle nommé par son index (`0`, `1`, `2`), qui contient ses hôtes, `Levers/` et `Doors/` (+ `Doors/TeleportationPoints/`).
+  - Salle 0 : `SoulPortal1` → salle 1.
+  - Salle 1 : `Human1`, `Lever` → `MaterialDoor1` (verrouillée) → salle 2.
+  - Salle 2 : `Human2`, `SoulPortal2` ↔ `SoulPortal3` (renvoient l'un vers l'autre, salle 2).
 - **Exports :** `RoomCameraPositions`, `PlayerSoul`, `SlideDistance` (12 px), `SlideDuration` (0,35 s).
 - **Rôle :** reçoit tous les `TeleportRequested` (`OnTeleportRequested`) et joue la transition. Tout nouvel objet téléporteur doit y être connecté.
 

@@ -4,6 +4,25 @@ Le plus récent en haut. Format : date — titre, puis ce qui a été fait, les 
 
 ---
 
+## 2026-12-01 — Réparation de SpawnDungeon après réorganisation des nœuds
+- L'utilisateur a rangé la scène par salle (`Rooms/<index>/` avec hôtes, `Levers/`, `Doors/`, `Doors/TeleportationPoints/`). Architecture conservée, seules les références cassées ont été réparées.
+- Reconnecté les signaux perdus : `TeleportRequested` de `SoulPortal1`, `MaterialDoor1`, `SoulPortal2`, `SoulPortal3` → `SpawnDungeon.OnTeleportRequested` ; `Lever.Toggled` → `MaterialDoor1.OnLeverToggled`.
+- `TeleportationPoint` vides remplis avec le TP du même nom : `MaterialDoor1` → `MaterialDoor1TP`, `SoulPortal2` → `SoulPortal2TP`, `SoulPortal3` → `SoulPortal3TP`.
+- `RoomCameraPositions` : retiré les deux entrées `null` en fin de tableau (aller vers une salle 3 ou 4 aurait planté).
+- Vérifié : `dotnet build` OK, le jeu se lance sans erreur en headless.
+- **Fichiers :** `Components/Areas/SpawnDungeon/spawn_dungeon.tscn`, `IA Documentation/Composants.md`, `IA Documentation/Architecture.md`.
+- [Niveaux.md](Niveaux.md) : ajout d'une section « État actuel de la scène » (3 salles) ; le plan à 5 salles reste la cible.
+- **Reste à faire :** faire correspondre la scène au plan cible.
+
+## 2026-11-26 — Plan du niveau 1 (tutoriel) et placement des nœuds
+- **Décision de design :** le premier niveau est un tutoriel de 5 salles, une mécanique par salle, la dernière les combine. L'histoire n'est pas un prérequis : seul un court point de départ est à écrire. Plan complet dans [Niveaux.md](Niveaux.md).
+- `SpawnDungeon` : 3 nouvelles caméras (`ReleaseRoom` 2, `LeverRoom` 3, `RelayRoom` 4) ajoutées à `RoomCameraPositions`.
+- `MaterialDoor1` (Hall) n'est plus verrouillée et mène à la salle 2. Le `Lever` est déplacé en salle 3 et contrôle `MaterialDoor2`.
+- Nouveaux nœuds : `SoulPortal3`, `SoulPortal4`, `SoulPortal5`, `MaterialDoor2`, `MaterialDoor3` (+ points de téléportation), `Lever2`, `Human2`, `Human3`. Tous les `TeleportRequested` sont connectés à `SpawnDungeon`.
+- Vérifié : la scène se charge sans erreur (Godot en headless).
+- **Fichiers :** `Components/Areas/SpawnDungeon/spawn_dungeon.tscn`, `IA Documentation/Niveaux.md`.
+- **Reste à faire dans l'éditeur :** dessiner les murs et le sol des salles 2 à 4 (et le mur de séparation de la salle 4), ajuster les positions si besoin, tester le parcours complet ; créer la fin du niveau (`MaterialDoor3` n'a pas de destination).
+
 ## 2026-11-26 — Porte verrouillée par barreaux, contrôlée par le levier
 - **Décision de design :** pas de herse. Le levier contrôle un état verrouillé de `MaterialDoor` : des barreaux sont dessinés devant la porte et elle ne peut plus être utilisée. Levier sur on = barreaux retirés, la porte reprend son comportement normal (ouverte/fermée selon l'hôte dans la `DetectionZone`).
 - `MaterialDoor` : nouvel état `LOCKED` dans l'enum, export `StartsLocked`, réponse `OnLeverToggled(bool isOn)` connectée dans la scène (pas de `+=`). Tant que l'état est `LOCKED`, `UpdateState` ne fait rien ; levier on → `CLOSE` puis `UpdateState()`. `CanBeUsedBy` renvoie false si verrouillée : appuyer sur action devant une porte verrouillée fait sortir l'âme du corps, comme devant rien.

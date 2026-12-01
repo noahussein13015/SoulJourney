@@ -15,6 +15,8 @@ main.tscn                   scène principale, instancie SpawnDungeon
 ```
 Chaque composant = un dossier avec sa scène `.tscn` et un sous-dossier `Scripts/`.
 
+Dans une scène de zone, le contenu est rangé par salle : `Rooms/<index>/` (index = celui de `RoomCameraPositions`), avec les hôtes, `Levers/` et `Doors/` ; les `Marker2D` de destination vont dans `Doors/TeleportationPoints/` et portent le nom de leur porte suivi de `TP` (`MaterialDoor1TP`). ⚠️ Déplacer des nœuds dans l'éditeur peut casser les connexions de signaux et les `NodePath` exportés : vérifier les deux après une réorganisation.
+
 ## Principes
 1. **Un objet demande, la zone exécute.** Les portes et portails émettent `TeleportRequested(body, destination, targetRoom)` ; c'est la zone (`SpawnDungeon`) qui fait le fondu, la téléportation et la caméra.
 2. **Les objets décident qui peut les utiliser.** `IInteractable.CanBeUsedBy(Host)` ; ajouter un objet ne modifie jamais les hôtes.

@@ -13,6 +13,7 @@ Les objets du monde (`IInteractable`) décident eux-mêmes quels corps peuvent l
 |---|---|
 | [Architecture.md](Architecture.md) | Principes, flux du bouton action, signaux, collision layers, inputs, conventions de code |
 | [Composants.md](Composants.md) | Fiche de chaque composant : rôle, scène, script, propriétés, signaux |
+| [Niveaux.md](Niveaux.md) | Plan des niveaux : salles, contenu, solution, ce que chaque salle enseigne |
 | [Journal.md](Journal.md) | Historique des fonctionnalités ajoutées, le plus récent en haut |
 
 ## Règle de mise à jour
