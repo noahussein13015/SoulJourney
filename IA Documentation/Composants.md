@@ -6,7 +6,7 @@
 - **États :** `SOUL` (flotte, mouvement amorti par `Lerp`) / `IN_HOST` (cachée, collision désactivée, ne bouge plus).
 - **Exports :** `Speed` (200), `FloatingEffectAttenuation` (5).
 - **Cibles publiques :** `TargetHost`, `TargetPortal` (posées par les objets).
-- **Signal :** `StateChanged`. En sortant d'un corps, l'âme réapparaît sur la position du corps avec une vitesse nulle.
+- **Signal :** `StateChanged`. En sortant d'un corps, l'âme réapparaît sur la position du corps avec une vitesse nulle (et `ResetPhysicsInterpolation()` pour ne pas la voir glisser).
 
 ## Host — base abstraite des corps
 - **Scène / script :** `Components/Hosts/host_base.tscn` (sans script), `Scripts/Host.cs` (`abstract`, `CharacterBody2D`)
@@ -55,7 +55,7 @@
   - Salle 1 : `Human1`, `Lever` → `MaterialDoor1` (verrouillée) → salle 2.
   - Salle 2 : `Human2`, `SoulPortal2` ↔ `SoulPortal3` (renvoient l'un vers l'autre, salle 2).
 - **Exports :** `RoomCameraPositions`, `PlayerSoul`, `SlideDistance` (12 px), `SlideDuration` (0,35 s).
-- **Rôle :** reçoit tous les `TeleportRequested` (`OnTeleportRequested`) et joue la transition. Tout nouvel objet téléporteur doit y être connecté.
+- **Rôle :** reçoit tous les `TeleportRequested` (`OnTeleportRequested`) et joue la transition. Tout nouvel objet téléporteur doit y être connecté. Après la téléportation, appelle `ResetPhysicsInterpolation()` sur le corps ; la `Camera2D` n'est pas interpolée (`PhysicsInterpolationMode = Off`), car elle bouge par tween.
 
 ## ScreenFader — fondu au noir
 - **Scène / script :** `Components/ScreenFader/screen_fader.tscn`, `Scripts/ScreenFader.cs` (`CanvasLayer` + `ColorRect` « Overlay »)

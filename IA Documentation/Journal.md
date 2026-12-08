@@ -4,6 +4,14 @@ Le plus récent en haut. Format : date — titre, puis ce qui a été fait, les 
 
 ---
 
+## 2026-12-08 — Correction du tremblement des déplacements (interpolation physique)
+- Problème : léger tremblement en déplaçant l'âme, et le Human en diagonale. Cause : la physique tourne à 60 Hz, moins vite que l'écran, donc le corps n'avance pas à chaque image. En diagonale, le snap au pixel fait sauter X et Y sur des images différentes.
+- Activé `physics/common/physics_interpolation` dans `project.godot` : l'affichage est interpolé entre deux ticks physiques.
+- Les téléportations appellent `ResetPhysicsInterpolation()` pour que le corps ne glisse pas à l'écran depuis son ancienne position (`SpawnDungeon.PlayTransition` ; `PlayerSoul.OnStateChanged` à la sortie d'un corps).
+- La `Camera2D` de `SpawnDungeon` a l'interpolation désactivée (`PhysicsInterpolationMode = Off`), car elle est déplacée par un tween et non dans la physique.
+- **Fichiers :** `project.godot`, `Components/Areas/SpawnDungeon/Scripts/SpawnDungeon.cs`, `Components/PlayerSoul/Scripts/PlayerSoul.cs`.
+- **Reste à faire :** tester en jeu. Si un léger effet d'escalier reste en diagonale, on peut envisager de désactiver `2d/snap/snap_2d_transforms_to_pixel` (décision de rendu à prendre avec l'utilisateur).
+
 ## 2026-12-01 — Réparation de SpawnDungeon après réorganisation des nœuds
 - L'utilisateur a rangé la scène par salle (`Rooms/<index>/` avec hôtes, `Levers/`, `Doors/`, `Doors/TeleportationPoints/`). Architecture conservée, seules les références cassées ont été réparées.
 - Reconnecté les signaux perdus : `TeleportRequested` de `SoulPortal1`, `MaterialDoor1`, `SoulPortal2`, `SoulPortal3` → `SpawnDungeon.OnTeleportRequested` ; `Lever.Toggled` → `MaterialDoor1.OnLeverToggled`.

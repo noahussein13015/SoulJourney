@@ -75,4 +75,5 @@ Dans les `.tscn`, `collision_layer`/`collision_mask` sont des **masques de bits*
 - Sections dans chaque script : `ACCESSORS`, `GODOT`, `LOGIC`, `SIGNAL RESPONSES` (bannières `////////////////// X ////////////////////`).
 - Réponses aux signaux nommées `On<Source><Signal>` (`OnDetectionZoneBodyEntered`).
 - Pixel art : zoom caméra entier uniquement, filtre texture « nearest », snap des transforms au pixel.
+- Interpolation physique activée (`physics/common/physics_interpolation`) : déplacer les corps dans `_PhysicsProcess` ; après une téléportation (`GlobalPosition = ...`), appeler `ResetPhysicsInterpolation()` ; un nœud déplacé hors physique (tween de caméra) a `PhysicsInterpolationMode = Off`.
 - Messages de commit courts, en anglais, en minuscules.

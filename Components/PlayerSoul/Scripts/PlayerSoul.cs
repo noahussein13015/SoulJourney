@@ -99,6 +99,8 @@ public partial class PlayerSoul : CharacterBody2D
 		else
 		{
 			GlobalPosition = TargetHost.GlobalPosition;
+			// to not see the soul slide from where it was before the possession (physics interpolation)
+			ResetPhysicsInterpolation();
 			// to not keep the momentum from before the possession
 			Velocity = Vector2.Zero;
 			_collisionShape.SetDeferred("disabled", false);

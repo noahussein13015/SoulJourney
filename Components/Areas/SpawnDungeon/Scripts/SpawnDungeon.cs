@@ -22,6 +22,8 @@ public partial class SpawnDungeon : Node2D
 		_screenFader = GetNode<ScreenFader>("ScreenFader");
 		// integer zoom only, to keep the pixel art crisp
 		_camera.Zoom = Vector2.One;
+		// moved by tweens (not in physics), so it must not be interpolated
+		_camera.PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
 		_camera.GlobalPosition = RoomCameraPositions[_currentRoom].GlobalPosition;
 	}
 
@@ -39,6 +41,8 @@ public partial class SpawnDungeon : Node2D
 
 		Vector2 slideDirection = GetAxisDirection(destination - body.GlobalPosition);
 		body.GlobalPosition = destination;
+		// to not see the body slide from its old position (physics interpolation)
+		body.ResetPhysicsInterpolation();
 		if (body is CharacterBody2D characterBody)
 			characterBody.Velocity = Vector2.Zero;
 
