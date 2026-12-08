@@ -27,7 +27,9 @@ texture = ExtResource("2_3p1sb")
 2:0/0 = 0
 6:1/0 = 0
 3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.1620197, -8, 4.162019, -8, 4.0629244, 8, -3.8647327, 8)
 4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.963828, -8, 3.8647318, -8, 3.963828, 8, -3.963828, 8)
 
 [sub_resource type="TileSet" id="TileSet_4fycx"]
 physics_layer_0/collision_layer = 4
@@ -106,6 +108,7 @@ position = Vector2(298, 44)
 [node name="1" type="Node2D" parent="Rooms" unique_id=346786149]
 
 [node name="Human1" parent="Rooms/1" unique_id=1095952825 instance=ExtResource("6_pwamj")]
+z_index = 1
 position = Vector2(288, 9)
 
 [node name="Levers" type="Node2D" parent="Rooms/1" unique_id=906678382]
@@ -129,6 +132,7 @@ StartsLocked = true
 [node name="2" type="Node2D" parent="Rooms" unique_id=745940935]
 
 [node name="Human2" parent="Rooms/2" unique_id=569482479 instance=ExtResource("6_pwamj")]
+z_index = 1
 position = Vector2(486, -731)
 
 [node name="Doors" type="Node2D" parent="Rooms/2" unique_id=1700418550]
@@ -151,11 +155,21 @@ position = Vector2(425, -591)
 TeleportationPoint = NodePath("../TeleportationPoints/SoulPortal3TP")
 TargetRoom = 2
 
+[node name="MaterialDoor" parent="Rooms/2/Doors" unique_id=295141333 instance=ExtResource("4_3p1sb")]
+position = Vector2(225, -864)
+StartsLocked = true
+
+[node name="Levers" type="Node2D" parent="Rooms/2" unique_id=1027681954]
+
+[node name="Lever" parent="Rooms/2/Levers" unique_id=1761596132 instance=ExtResource("8_v262f")]
+position = Vector2(400, -800)
+
 [node name="PlayerSoul" parent="." unique_id=508393786 instance=ExtResource("5_h8dn0")]
 position = Vector2(360, 288)
 
 [connection signal="TeleportRequested" from="Rooms/0/Doors/SoulPortal1" to="." method="OnTeleportRequested"]
+[connection signal="Toggled" from="Rooms/1/Levers/Lever" to="Rooms/1/Doors/MaterialDoor1" method="OnLeverToggled"]
 [connection signal="TeleportRequested" from="Rooms/1/Doors/MaterialDoor1" to="." method="OnTeleportRequested"]
 [connection signal="TeleportRequested" from="Rooms/2/Doors/SoulPortal2" to="." method="OnTeleportRequested"]
 [connection signal="TeleportRequested" from="Rooms/2/Doors/SoulPortal3" to="." method="OnTeleportRequested"]
-[connection signal="Toggled" from="Rooms/1/Levers/Lever" to="Rooms/1/Doors/MaterialDoor1" method="OnLeverToggled"]
+[connection signal="Toggled" from="Rooms/2/Levers/Lever" to="Rooms/2/Doors/MaterialDoor" method="OnLeverToggled"]

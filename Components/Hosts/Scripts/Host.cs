@@ -46,6 +46,7 @@ public abstract partial class Host : CharacterBody2D
 		possessionArea.BodyEntered += OnPossessionAreaBodyEntered;
 		possessionArea.BodyExited += OnPossessionAreaBodyExited;
 		StateChanged += OnStateChanged;
+		ZIndex = 1;
 	}
 
 	// movement only: the action button is read by PlayerSoul, which calls HandleAction()
